@@ -42,8 +42,8 @@ export const researchPapers: ResearchPaper[] = [
     ],
     tags: ['Voice Synthesis', 'Pediatric Acoustics', 'AAC Systems', 'Audio ML'],
     pdfUrl: './papers/dual-parent-voice-synthesis-aac.pdf',
-    externalUrl: undefined,
-    codeUrl: undefined,
+    externalUrl: 'https://zenodo.org/records/24941895',
+    codeUrl: 'https://github.com/brpradeepprabhu90/MiningThePlate',
     bibtex: `@misc{bellikothramesh2026dualparent,
   title  = {Controllable Dual-Parent Voice Synthesis and Developmental Pediatric Acoustic Adaptation for Augmentative and Alternative Communication},
   author = {Bellikoth Ramesh, Pradeep Prabhu},
@@ -78,9 +78,9 @@ export const researchPapers: ResearchPaper[] = [
       'Precision Nutrition',
       'Neurodiversity',
     ],
-    pdfUrl: './papers/mining-the-plate-neuro-nutritional-forecaster.pdf',
-    externalUrl: undefined,
-    codeUrl: undefined,
+    pdfUrl: './papers/mining-the-plate.pdf',
+    externalUrl: 'https://zenodo.org/records/23580463',
+    codeUrl: 'https://github.com/brpradeepprabhu90/MiningThePlate',
     bibtex: `@misc{bellikothramesh2026miningplate,
   title  = {Mining the Plate: A Conceptual Framework for a Precision Neuro-Nutritional Behavioural Forecaster for Neurodivergent Children},
   author = {Bellikoth Ramesh, Pradeep Prabhu},
@@ -91,41 +91,6 @@ export const researchPapers: ResearchPaper[] = [
       'Bellikoth Ramesh, P. P. (2026). Mining the Plate: A Conceptual Framework for a Precision Neuro-Nutritional Behavioural Forecaster for Neurodivergent Children [Conceptual Framework].',
   },
 
-  /* =========================================================================
-   * ADD NEW PAPER HERE
-   * -------------------------------------------------------------------------
-   * 1. Drop the PDF file into `public/papers/<your-slug>.pdf`
-   * 2. Copy and uncomment the template below, filling in your paper details.
-   * =========================================================================
-  {
-    slug: 'your-paper-slug',
-    title: 'Full Paper Title Goes Here',
-    shortTitle: 'Short Card Title',
-    status: 'Conference Paper', // e.g., 'Research Preprint', 'Journal Article', 'Workshop Paper'
-    category: 'Systems & ML', // 'Speech AI' | 'Health AI' | 'Systems & ML'
-    badgeText: 'CONFERENCE PAPER • SYSTEMS & ML',
-    homeCtaLabel: 'Read Paper →',
-    date: '2027',
-    authors: ['Pradeep Prabhu Bellikoth Ramesh', 'Co-Author Name'],
-    abstract: 'Concise 1-paragraph summary of the problem, method, and key results.',
-    keyContributions: [
-      'First key contribution or technical finding.',
-      'Second key contribution or evaluation highlight.',
-    ],
-    tags: ['Distributed Systems', 'Kubernetes', 'MLOps'],
-    pdfUrl: './papers/your-paper-slug.pdf',
-    externalUrl: 'https://arxiv.org/abs/xxxx.xxxxx',
-    codeUrl: 'https://github.com/pradeepprabhu/your-repo',
-    bibtex: `@inproceedings{bellikothramesh2027slug,
-  title     = {Full Paper Title Goes Here},
-  author    = {Bellikoth Ramesh, Pradeep Prabhu},
-  year      = {2027},
-  booktitle = {Venue Name}
-}`,
-    apaCitation:
-      'Bellikoth Ramesh, P. P. (2027). Full Paper Title Goes Here. Venue Name.',
-  },
-  */
 ];
 
 export function getPaperBySlug(slug: string): ResearchPaper | undefined {
