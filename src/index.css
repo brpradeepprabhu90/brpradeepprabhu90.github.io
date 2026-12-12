@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0F19] dark:text-[#F8FAFC] transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .surface-card {
+    @apply bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-[#1F2937] rounded-2xl transition-all duration-300;
+  }
+
+  .surface-card-hover {
+    @apply hover:border-cyan-500/40 dark:hover:border-[#22D3EE]/40 hover:shadow-lg hover:shadow-cyan-500/5 dark:hover:shadow-[0_0_28px_-6px_rgba(34,211,238,0.18)];
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-cyan-700 dark:text-[#22D3EE] font-semibold;
+  }
+
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: linear-gradient(
+        to right,
+        rgba(148, 163, 184, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(148, 163, 184, 0.08) 1px,
+        transparent 1px
+      );
+  }
+
+  .dark .bg-grid-pattern {
+    background-image: linear-gradient(
+        to right,
+        rgba(34, 211, 238, 0.045) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(34, 211, 238, 0.045) 1px,
+        transparent 1px
+      );
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-[#0B0F19];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
