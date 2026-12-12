@@ -22,6 +22,7 @@ export default function ResearchDetail() {
   const paper = slug ? getPaperBySlug(slug) : undefined;
 
   const [pdfExpanded, setPdfExpanded] = useState(false);
+  const [viewerMode, setViewerMode] = useState<'native' | 'google'>('native');
   const [citationTab, setCitationTab] = useState<'bibtex' | 'apa'>('bibtex');
   const [copiedCitation, setCopiedCitation] = useState(false);
 
@@ -48,6 +49,22 @@ export default function ResearchDetail() {
 
   const activeCitation =
     citationTab === 'bibtex' ? paper.bibtex : paper.apaCitation;
+
+  // Resolve absolute URL so inline PDF iframes work reliably under HashRouter on GitHub Pages
+  const resolvedPdfUrl = (() => {
+    if (/^https?:\/\//i.test(paper.pdfUrl)) {
+      return paper.pdfUrl;
+    }
+    const baseDir = window.location.href.split('#')[0].replace(/\/[^/]*\.html$/i, '/');
+    const normalizedBase = baseDir.endsWith('/') ? baseDir : `${baseDir}/`;
+    const cleanRel = paper.pdfUrl.replace(/^\.?\//, '');
+    return `${normalizedBase}${cleanRel}`;
+  })();
+
+  const iframeSrc =
+    viewerMode === 'google'
+      ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(resolvedPdfUrl)}`
+      : `${resolvedPdfUrl}#view=FitH`;
 
   const handleCopyCitation = async () => {
     try {
@@ -189,41 +206,71 @@ export default function ResearchDetail() {
 
             {pdfExpanded ? (
               <div className="p-4 sm:p-6">
-                {/* Desktop Embedded PDF Viewer */}
-                <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-[#1F2937] dark:bg-[#0B0F19] md:block">
-                  <object
-                    data={paper.pdfUrl}
-                    type="application/pdf"
-                    className="h-[680px] w-full"
-                    aria-label={`PDF preview of ${paper.title}`}
+                {/* Viewer Mode Switcher & Open in New Tab */}
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+                    <button
+                      type="button"
+                      onClick={() => setViewerMode('native')}
+                      className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                        viewerMode === 'native'
+                          ? 'bg-cyan-600 text-white dark:bg-[#22D3EE] dark:text-[#0B0F19]'
+                          : 'text-slate-600 dark:text-[#94A3B8]'
+                      }`}
+                    >
+                      Browser PDF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewerMode('google')}
+                      className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                        viewerMode === 'google'
+                          ? 'bg-cyan-600 text-white dark:bg-[#22D3EE] dark:text-[#0B0F19]'
+                          : 'text-slate-600 dark:text-[#94A3B8]'
+                      }`}
+                    >
+                      Google Viewer
+                    </button>
+                  </div>
+
+                  <a
+                    href={resolvedPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-700 hover:underline dark:text-[#22D3EE]"
                   >
-                    <iframe
-                      src={paper.pdfUrl}
-                      title={paper.title}
-                      className="h-[680px] w-full"
-                    />
-                  </object>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open in New Tab
+                  </a>
                 </div>
 
-                {/* Mobile & Fallback Download Card */}
-                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-[#1F2937] dark:bg-[#0B0F19] md:mt-4">
-                  <FileText className="mx-auto h-7 w-7 text-cyan-700 dark:text-[#22D3EE]" />
-                  <p className="mt-2 text-sm font-medium text-slate-800 dark:text-[#F8FAFC]">
-                    Prefer reading in your native PDF viewer?
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-slate-500 dark:text-[#94A3B8]">
-                    Place the compiled PDF at{' '}
-                    <code className="rounded bg-slate-200/80 px-1.5 py-0.5 dark:bg-[#111827]">
-                      public/{paper.pdfUrl.replace('./', '')}
-                    </code>
+                {/* Embedded PDF Iframe (works on desktop & via Google Viewer on mobile) */}
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-[#1F2937] dark:bg-[#0B0F19]">
+                  <iframe
+                    key={`${paper.slug}-${viewerMode}`}
+                    src={iframeSrc}
+                    title={`PDF preview of ${paper.title}`}
+                    className="h-[520px] w-full sm:h-[680px]"
+                    loading="lazy"
+                  />
+                </div>
+
+                {/* Download & Fallback Bar */}
+                <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-4 text-center dark:border-[#1F2937] dark:bg-[#0B0F19] sm:flex-row sm:text-left">
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    If the inline preview doesn&apos;t load in your browser, switch to{' '}
+                    <span className="font-mono font-semibold text-cyan-700 dark:text-[#22D3EE]">
+                      Google Viewer
+                    </span>{' '}
+                    above or open the PDF directly.
                   </p>
                   <a
-                    href={paper.pdfUrl}
+                    href={resolvedPdfUrl}
                     download
-                    className="mt-4 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-xs font-semibold text-white dark:bg-[#22D3EE] dark:text-[#0B0F19]"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-xs font-semibold text-white dark:bg-[#22D3EE] dark:text-[#0B0F19]"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    Download Full PDF
+                    Download PDF
                   </a>
                 </div>
               </div>
