@@ -95,12 +95,13 @@ export default function Home() {
               <p className="eyebrow mt-6">{portfolioData.profile.eyebrow}</p>
 
               {/* H1 */}
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-                {portfolioData.profile.name}
+              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+                <span className="block">Pradeep Prabhu</span>
+                <span className="block">Bellikoth Ramesh</span>
               </h1>
 
               {/* Summary */}
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
                 {portfolioData.profile.summary}
               </p>
 
@@ -158,7 +159,7 @@ export default function Home() {
       {/* =================================================================== */}
       <section
         id="research"
-        className="scroll-mt-20 py-20 sm:py-24"
+        className="scroll-mt-20 py-16 md:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -215,7 +216,7 @@ export default function Home() {
                     </Link>
                   </h3>
 
-                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {paper.abstract}
                   </p>
                 </div>
@@ -317,7 +318,7 @@ export default function Home() {
       {/* =================================================================== */}
       <section
         id="experience"
-        className="scroll-mt-20 border-t border-slate-200/80 bg-slate-50/70 py-20 dark:border-[#1F2937]/80 dark:bg-[#0E1320]/60 sm:py-24"
+        className="scroll-mt-20 border-t border-slate-200/80 bg-slate-50/70 py-16 dark:border-[#1F2937]/80 dark:bg-[#0E1320]/60 md:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
@@ -325,7 +326,7 @@ export default function Home() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-3xl">
               16+ Years of Enterprise Software Delivery
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               Progression from full-stack developer to technical lead and cloud-native architect across retail enterprise, global consulting, and product engineering.
             </p>
           </div>
@@ -376,7 +377,7 @@ export default function Home() {
                           </span>
                         </div>
                         {role.highlights.length > 0 && (
-                          <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                          <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                             {role.highlights.map((bullet) => (
                               <li key={bullet} className="flex items-start gap-2.5">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500/80 dark:bg-[#10B981]" />
@@ -400,7 +401,7 @@ export default function Home() {
       {/* =================================================================== */}
       <section
         id="credentials"
-        className="scroll-mt-20 border-t border-slate-200/80 py-20 dark:border-[#1F2937]/80 sm:py-24"
+        className="scroll-mt-20 border-t border-slate-200/80 py-16 dark:border-[#1F2937]/80 md:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div>
@@ -441,7 +442,7 @@ export default function Home() {
                     <h4 className="mt-2 text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
                       {edu.institution}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       {edu.degree}
                     </p>
                   </div>
@@ -532,7 +533,7 @@ export default function Home() {
       {/* =================================================================== */}
       {/* 5. TESTIMONIALS PREVIEW STRIP                                       */}
       {/* =================================================================== */}
-      <section className="border-t border-slate-200/80 bg-slate-50/70 py-20 dark:border-[#1F2937]/80 dark:bg-[#0E1320]/60 sm:py-24">
+      <section className="border-t border-slate-200/80 bg-slate-50/70 py-16 dark:border-[#1F2937]/80 dark:bg-[#0E1320]/60 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -557,7 +558,7 @@ export default function Home() {
               >
                 <div>
                   <Quote className="h-6 w-6 text-cyan-600/60 dark:text-[#22D3EE]/60" />
-                  <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                  <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     “{item.quote}”
                   </p>
                 </div>
@@ -591,7 +592,7 @@ export default function Home() {
       {/* =================================================================== */}
       <section
         id="contact"
-        className="scroll-mt-20 border-t border-slate-200/80 py-20 dark:border-[#1F2937]/80 sm:py-24"
+        className="scroll-mt-20 border-t border-slate-200/80 py-16 dark:border-[#1F2937]/80 md:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl border border-cyan-500/25 bg-gradient-to-br from-white via-cyan-50/40 to-emerald-50/40 p-8 shadow-sm dark:border-[#22D3EE]/25 dark:from-[#111827] dark:via-[#111827] dark:to-[#0D1A26] sm:p-12">
@@ -601,7 +602,7 @@ export default function Home() {
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-3xl">
                   Let’s Collaborate on Cloud Systems or AI Research
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                   Open to research collaborations in human-centered AI, speech &amp; health machine learning, and conversations around scalable cloud-native architecture.
                 </p>
                 <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-[#94A3B8]">

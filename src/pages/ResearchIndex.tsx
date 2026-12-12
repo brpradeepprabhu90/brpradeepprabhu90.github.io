@@ -48,7 +48,7 @@ export default function ResearchIndex() {
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
           Research Library
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Preprints, conceptual frameworks, and applied machine learning studies exploring human-centered speech synthesis, pediatric assistive communication, precision health AI, and scalable ML systems.
         </p>
       </motion.div>
@@ -146,7 +146,7 @@ export default function ResearchIndex() {
                 </Link>
               </h2>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                 {paper.abstract}
               </p>
 

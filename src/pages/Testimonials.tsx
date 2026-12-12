@@ -193,7 +193,7 @@ export default function Testimonials() {
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     “{renderHighlightedQuote(item.quote, item.highlight)}”
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function Testimonials() {
         <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-[#F8FAFC] sm:text-2xl">
           Worked together? Leave a recommendation on LinkedIn
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-[#94A3B8]">
+        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300">
           If we collaborated at Publix, Infosys, Robosoft, or on AI research, I would greatly appreciate your endorsement on LinkedIn.
         </p>
         <a
