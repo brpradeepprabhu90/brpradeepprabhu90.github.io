@@ -15,6 +15,7 @@ import {
   FileText,
   Users,
 } from 'lucide-react';
+import ResearchVisual3D from '../components/ResearchVisual3D';
 import { getPaperBySlug } from '../data/research';
 
 export default function ResearchDetail() {
@@ -99,7 +100,7 @@ export default function ResearchDetail() {
           {paper.badgeText}
         </span>
 
-        <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-[#F8FAFC] sm:text-4xl lg:text-[2.75rem]">
           {paper.title}
         </h1>
 
@@ -116,10 +117,10 @@ export default function ResearchDetail() {
 
         {/* Action Buttons */}
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={paper.pdfUrl}
+        <a
+            href={resolvedPdfUrl}
             download
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-cyan-700 dark:bg-[#22D3EE] dark:text-[#0B0F19] dark:hover:bg-[#38BDF8]"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 dark:from-[#22D3EE] dark:to-[#10B981] dark:text-[#0B0F19]"
           >
             <Download className="h-4 w-4" />
             Download PDF
@@ -151,8 +152,16 @@ export default function ResearchDetail() {
         </div>
       </motion.header>
 
+      {/* Interactive 3D Visual Header */}
+      <div className="mt-8">
+        <ResearchVisual3D
+          category={paper.category}
+          heightClass="h-48 sm:h-60"
+        />
+      </div>
+
       {/* 2-Column Layout */}
-      <div className="mt-10 grid gap-8 lg:grid-cols-12">
+      <div className="mt-8 grid gap-8 lg:grid-cols-12">
         {/* Left Column: Abstract, Contributions, Inline PDF Viewer */}
         <div className="space-y-8 lg:col-span-8">
           {/* Abstract */}
