@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Command,
   Github,
   Linkedin,
   MapPin,
@@ -13,11 +14,25 @@ import {
 import { portfolioData } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenCommand?: () => void;
+}
+
+export default function Navbar({ onOpenCommand }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Close mobile drawer on Escape
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
 
   const scrollToSection = (sectionId: string) => {
     setMobileOpen(false);
@@ -39,7 +54,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-[#1F2937]/90 dark:bg-[#0B0F19]/80">
+    <header className="sticky top-0 z-50 border-b border-slate-200/75 bg-white/75 backdrop-blur-xl dark:border-[#1F2937]/80 dark:bg-[#0B0F19]/75">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Monogram + Brand */}
         <Link
@@ -52,7 +67,7 @@ export default function Navbar() {
           }}
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 to-emerald-500/15 font-mono text-xs font-bold tracking-wider text-cyan-700 shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-[#22D3EE]/35 dark:text-[#22D3EE]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/15 via-emerald-500/15 to-indigo-500/15 font-mono text-xs font-bold tracking-wider text-cyan-700 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:shadow-glow-cyan dark:border-[#22D3EE]/35 dark:text-[#22D3EE]">
             {portfolioData.profile.monogram}
           </span>
           <span className="font-mono text-xs font-semibold tracking-[0.16em] text-slate-900 dark:text-[#F8FAFC] sm:text-sm">
@@ -61,7 +76,7 @@ export default function Navbar() {
         </Link>
 
         {/* Center: Navigation Links (Desktop) */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           <Link
             to="/research"
             className={navLinkClass(location.pathname.startsWith('/research'))}
@@ -97,18 +112,25 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* Right: Location Pill, Theme Toggle, Socials, CTA */}
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-[11px] text-slate-600 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8] xl:inline-flex">
-            <MapPin className="h-3 w-3 text-emerald-600 dark:text-[#10B981]" />
-            {portfolioData.profile.location}
-          </span>
+        {/* Right: Command, Theme Toggle, Socials, CTA */}
+        <div className="hidden items-center gap-2 lg:flex">
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command palette"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-2.5 font-mono text-[11px] font-medium text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827]/80 dark:text-slate-300 dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
+            >
+              <Command className="h-3.5 w-3.5" />
+              <span>K</span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827]/80 dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" />
@@ -122,7 +144,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827]/80 dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -132,7 +154,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Profile"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827]/80 dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
           >
             <Linkedin className="h-4 w-4" />
           </a>
@@ -140,7 +162,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
-            className="ml-1 rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-cyan-700 dark:bg-[#22D3EE] dark:text-[#0B0F19] dark:hover:bg-[#38BDF8]"
+            className="ml-1 rounded-lg bg-gradient-to-r from-cyan-600 to-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:brightness-110 dark:from-[#22D3EE] dark:to-[#10B981] dark:text-[#0B0F19]"
           >
             Get in Touch
           </button>
@@ -148,6 +170,16 @@ export default function Navbar() {
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open quick jump menu"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8]"
+            >
+              <Command className="h-4 w-4" />
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleTheme}
@@ -247,7 +279,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => scrollToSection('contact')}
-                    className="rounded-lg bg-cyan-600 px-3.5 py-2 text-xs font-semibold text-white dark:bg-[#22D3EE] dark:text-[#0B0F19]"
+                    className="rounded-lg bg-gradient-to-r from-cyan-600 to-emerald-600 px-3.5 py-2 text-xs font-semibold text-white dark:from-[#22D3EE] dark:to-[#10B981] dark:text-[#0B0F19]"
                   >
                     Get in Touch
                   </button>

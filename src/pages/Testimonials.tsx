@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BadgeCheck, ExternalLink, Linkedin, Quote } from 'lucide-react';
+import SpotlightCard from '../components/SpotlightCard';
 import { portfolioData } from '../data/portfolio';
 import {
   testimonials,
@@ -67,7 +68,7 @@ export default function Testimonials() {
       >
         <p className="eyebrow">PEER &amp; LEADERSHIP ENDORSEMENTS</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
-          Testimonials
+          <span className="text-gradient-brand">Testimonials</span>
         </h1>
         <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[#94A3B8] sm:text-sm">
           Colleagues across Publix, Infosys, Robosoft &amp; Academic Research
@@ -85,8 +86,8 @@ export default function Testimonials() {
               onClick={() => setSelectedCategory(category)}
               className={`rounded-full px-4 py-1.5 font-mono text-xs font-semibold transition-all ${
                 active
-                  ? 'bg-cyan-600 text-white shadow-sm dark:bg-[#22D3EE] dark:text-[#0B0F19]'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]'
+                  ? 'bg-gradient-to-r from-cyan-600 to-emerald-600 text-white shadow-sm dark:from-[#22D3EE] dark:to-[#10B981] dark:text-[#0B0F19]'
+                  : 'border border-slate-200 bg-white/85 text-slate-600 hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:bg-[#111827]/85 dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]'
               }`}
             >
               {category}
@@ -102,9 +103,9 @@ export default function Testimonials() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="mt-10 rounded-3xl bg-gradient-to-r from-cyan-500/40 via-emerald-500/35 to-cyan-500/40 p-[1px]"
+          className="mt-10 rounded-3xl bg-gradient-to-r from-cyan-500/45 via-emerald-500/40 to-indigo-500/45 p-[1px] shadow-xl shadow-cyan-500/5"
         >
-          <div className="grid gap-8 rounded-[23px] bg-white p-7 dark:bg-[#111827] sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid gap-8 rounded-[23px] bg-white/95 p-7 backdrop-blur-md dark:bg-[#111827]/95 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:border-[#10B981]/30 dark:text-[#10B981]">
@@ -164,7 +165,7 @@ export default function Testimonials() {
         </motion.section>
       )}
 
-      {/* Responsive Card Grid */}
+      {/* Responsive Spotlight Card Grid */}
       <motion.div
         layout
         className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
@@ -176,67 +177,73 @@ export default function Testimonials() {
                 !(showFeaturedSpotlight && item.id === featuredTestimonial?.id)
             )
             .map((item) => (
-              <motion.article
+              <motion.div
                 key={item.id}
                 layout
-                initial={{ opacity: 0, scale: 0.97 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25 }}
-                className="surface-card surface-card-hover flex flex-col justify-between p-6"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Quote className="h-5 w-5 text-cyan-600/60 dark:text-[#22D3EE]/60" />
-                    <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#94A3B8]">
-                      {item.category}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    “{renderHighlightedQuote(item.quote, item.highlight)}”
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-[#1F2937]">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:border-[#22D3EE]/30 dark:text-[#22D3EE]">
-                        {item.avatarInitials}
+                <SpotlightCard className="h-full p-6">
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <Quote className="h-5 w-5 text-cyan-600/60 dark:text-[#22D3EE]/60" />
+                        <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-[#1F2937] dark:bg-[#0B0F19] dark:text-[#94A3B8]">
+                          {item.category}
+                        </span>
                       </div>
-                      <div>
-                        <div className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
-                          {item.author}
-                        </div>
-                        <div className="text-xs text-slate-600 dark:text-[#94A3B8]">
-                          {item.role} • {item.company}
-                        </div>
-                      </div>
+
+                      <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        “{renderHighlightedQuote(item.quote, item.highlight)}”
+                      </p>
                     </div>
 
-                    <a
-                      href={item.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${item.author} recommendation on LinkedIn`}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
-                    >
-                      <Linkedin className="h-4 w-4" />
-                    </a>
-                  </div>
+                    <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-[#1F2937]">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 dark:border-[#22D3EE]/30 dark:text-[#22D3EE]">
+                            {item.avatarInitials}
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                              {item.author}
+                            </div>
+                            <div className="text-xs text-slate-600 dark:text-[#94A3B8]">
+                              {item.role} • {item.company}
+                            </div>
+                          </div>
+                        </div>
 
-                  <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
-                    <span>{item.relationship}</span>
-                    <span>{item.date}</span>
+                        <a
+                          href={item.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${item.author} recommendation on LinkedIn`}
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-[#1F2937] dark:text-[#94A3B8] dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]"
+                        >
+                          <Linkedin className="h-4 w-4" />
+                        </a>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
+                        <span>{item.relationship}</span>
+                        <span>{item.date}</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </motion.article>
+                </SpotlightCard>
+              </motion.div>
             ))}
         </AnimatePresence>
       </motion.div>
 
       {/* Bottom CTA */}
-      <div className="mt-14 rounded-2xl border border-slate-200/90 bg-white p-8 text-center dark:border-[#1F2937] dark:bg-[#111827] sm:p-10">
+      <SpotlightCard
+        enableTilt={false}
+        className="mt-14 p-8 text-center sm:p-10"
+      >
         <p className="eyebrow">SHARE YOUR EXPERIENCE</p>
         <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-[#F8FAFC] sm:text-2xl">
           Worked together? Leave a recommendation on LinkedIn
@@ -248,13 +255,13 @@ export default function Testimonials() {
           href={portfolioData.profile.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-cyan-700 dark:bg-[#22D3EE] dark:text-[#0B0F19] dark:hover:bg-[#38BDF8]"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 dark:from-[#22D3EE] dark:to-[#10B981] dark:text-[#0B0F19]"
         >
           <Linkedin className="h-4 w-4" />
           Recommend on LinkedIn
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }

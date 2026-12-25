@@ -1,12 +1,20 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollProgressBar from './components/ScrollProgressBar';
+import CursorGlow from './components/CursorGlow';
+import CommandPalette from './components/CommandPalette';
+import type { GlobeMode } from './components/NeuralGlobeCanvas';
 import Home from './pages/Home';
 import ResearchIndex from './pages/ResearchIndex';
 import ResearchDetail from './pages/ResearchDetail';
 import Testimonials from './pages/Testimonials';
+
+const AmbientFieldCanvas = lazy(
+  () => import('./components/AmbientFieldCanvas')
+);
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -22,23 +30,66 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [globeMode, setGlobeMode] = useState<GlobeMode>('neural');
+
+  // Global Cmd/Ctrl + K shortcut for quick command palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <ThemeProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0F19] dark:text-[#F8FAFC]">
-          <Navbar />
+        <ScrollProgressBar />
+        <CursorGlow />
+        <Suspense fallback={null}>
+          <AmbientFieldCanvas />
+        </Suspense>
+
+        <div className="relative z-10 flex min-h-screen flex-col text-[#0F172A] dark:text-[#F8FAFC]">
+          <Navbar onOpenCommand={() => setCommandOpen(true)} />
           <main className="flex-1">
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route
+                path="/"
+                element={
+                  <Home
+                    globeMode={globeMode}
+                    onGlobeModeChange={setGlobeMode}
+                  />
+                }
+              />
               <Route path="/research" element={<ResearchIndex />} />
               <Route path="/research/:slug" element={<ResearchDetail />} />
               <Route path="/testimonials" element={<Testimonials />} />
-              <Route path="*" element={<Home />} />
+              <Route
+                path="*"
+                element={
+                  <Home
+                    globeMode={globeMode}
+                    onGlobeModeChange={setGlobeMode}
+                  />
+                }
+              />
             </Routes>
           </main>
           <Footer />
         </div>
+
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          onSelectGlobeMode={setGlobeMode}
+        />
       </HashRouter>
     </ThemeProvider>
   );

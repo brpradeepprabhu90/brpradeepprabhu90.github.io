@@ -15,19 +15,32 @@
 
 @layer utilities {
   .surface-card {
-    @apply bg-white dark:bg-[#111827] border border-slate-200/90 dark:border-[#1F2937] rounded-2xl transition-all duration-300;
+    @apply bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm border border-slate-200/90 dark:border-[#1F2937] rounded-2xl transition-all duration-300;
   }
 
   .surface-card-hover {
-    @apply hover:border-cyan-500/40 dark:hover:border-[#22D3EE]/40 hover:shadow-lg hover:shadow-cyan-500/5 dark:hover:shadow-[0_0_28px_-6px_rgba(34,211,238,0.18)];
+    @apply hover:border-cyan-500/45 dark:hover:border-[#22D3EE]/40 hover:shadow-lg hover:shadow-cyan-500/5 dark:hover:shadow-[0_0_28px_-6px_rgba(34,211,238,0.2)];
   }
 
   .eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-cyan-700 dark:text-[#22D3EE] font-semibold;
   }
 
+  .text-gradient-brand {
+    background-image: linear-gradient(120deg, #0891b2 0%, #059669 50%, #4f46e5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .text-gradient-brand {
+    background-image: linear-gradient(120deg, #22d3ee 0%, #10b981 48%, #818cf8 100%);
+    background-size: 200% auto;
+    animation: gradientShift 7s ease-in-out infinite alternate;
+  }
+
   .bg-grid-pattern {
-    background-size: 40px 40px;
+    background-size: 44px 44px;
     background-image: linear-gradient(
         to right,
         rgba(148, 163, 184, 0.08) 1px,
@@ -51,6 +64,21 @@
         rgba(34, 211, 238, 0.045) 1px,
         transparent 1px
       );
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .text-gradient-brand {
+    animation: none;
   }
 }
 
