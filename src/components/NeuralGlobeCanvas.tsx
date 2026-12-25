@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { motion } from 'framer-motion';
 import { AudioWaveform, Cloud, Network, Sparkles } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useSound } from '../context/SoundContext';
 import { useReducedMotion, useWebGLAvailable } from '../hooks/usePerformance';
 import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
@@ -766,6 +767,7 @@ export default function NeuralGlobeCanvas({
   onModeChange,
 }: NeuralGlobeCanvasProps) {
   const { theme } = useTheme();
+  const { playSwitch, playPulseChord } = useSound();
   const webglAvailable = useWebGLAvailable();
   const reducedMotion = useReducedMotion();
 
@@ -773,10 +775,16 @@ export default function NeuralGlobeCanvas({
   const [pulseTrigger, setPulseTrigger] = useState(0);
 
   const activeMode = controlledMode ?? internalMode;
-  const setMode = (next: GlobeMode) => {
+  const setMode = (next: GlobeMode, idx: number) => {
     setInternalMode(next);
     onModeChange?.(next);
     setPulseTrigger((c) => c + 1);
+    playSwitch(idx);
+  };
+
+  const triggerPulse = () => {
+    setPulseTrigger((c) => c + 1);
+    playPulseChord();
   };
 
   const activeMeta =
@@ -788,16 +796,16 @@ export default function NeuralGlobeCanvas({
       <div
         role="button"
         tabIndex={0}
-        onClick={() => setPulseTrigger((c) => c + 1)}
+        onClick={triggerPulse}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setPulseTrigger((c) => c + 1);
+            triggerPulse();
           }
         }}
         title="Click to send an energy pulse"
         aria-label={`Interactive 3D visualization in ${activeMeta.label} mode. Click to pulse.`}
-        className="group relative h-[360px] w-full cursor-pointer select-none focus:outline-none sm:h-[440px] lg:h-[510px]"
+        className="group relative h-[380px] w-full cursor-pointer select-none focus:outline-none sm:h-[460px] lg:h-[560px]"
       >
         {/* Ambient radial bloom */}
         <div
@@ -851,7 +859,7 @@ export default function NeuralGlobeCanvas({
           role="tablist"
           aria-label="3D visualization mode"
         >
-          {MODE_META.map(({ id, label, Icon }) => {
+          {MODE_META.map(({ id, label, Icon }, idx) => {
             const selected = activeMode === id;
             return (
               <button
@@ -859,10 +867,10 @@ export default function NeuralGlobeCanvas({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setMode(id)}
+                onClick={() => setMode(id, idx)}
                 className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                   selected
-                    ? 'text-white dark:text-[#0B0F19]'
+                    ? 'text-white dark:text-[#050811]'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-[#F8FAFC]'
                 }`}
               >
@@ -873,6 +881,7 @@ export default function NeuralGlobeCanvas({
                     className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-cyan-600 to-emerald-600 dark:from-[#22D3EE] dark:to-[#10B981]"
                   />
                 )}
+                <span className="opacity-65">0{idx + 1}</span>
                 <Icon className="h-3.5 w-3.5" />
                 {label}
               </button>

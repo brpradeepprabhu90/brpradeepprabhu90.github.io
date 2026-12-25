@@ -66,9 +66,12 @@ export default function Testimonials() {
         transition={{ duration: 0.4 }}
         className="max-w-3xl"
       >
-        <p className="eyebrow">PEER &amp; LEADERSHIP ENDORSEMENTS</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
-          <span className="text-gradient-brand">Testimonials</span>
+        <p className="eyebrow">VOICES / PEER &amp; LEADERSHIP ENDORSEMENTS</p>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.03em] text-slate-900 dark:text-[#F8FAFC] sm:text-5xl">
+          Kind{' '}
+          <span className="font-editorial-italic text-gradient-brand text-[1.1em]">
+            Words
+          </span>
         </h1>
         <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[#94A3B8] sm:text-sm">
           Colleagues across Publix, Infosys, Robosoft &amp; Academic Research

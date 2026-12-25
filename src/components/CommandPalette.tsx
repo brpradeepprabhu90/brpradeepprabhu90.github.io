@@ -18,10 +18,13 @@ import {
   Network,
   Search,
   Sun,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { researchPapers } from '../data/research';
 import { useTheme } from '../context/ThemeContext';
+import { useSound } from '../context/SoundContext';
 import type { GlobeMode } from './NeuralGlobeCanvas';
 
 interface CommandPaletteProps {
@@ -46,6 +49,7 @@ export default function CommandPalette({
 }: CommandPaletteProps) {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+  const { enabled: soundEnabled, toggleSound, playTick } = useSound();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -166,6 +170,16 @@ export default function CommandPalette({
         action: () => triggerMode('voice'),
       },
       {
+        id: 'act-sound',
+        group: 'Actions',
+        label: `UI Harmonic Sound (${soundEnabled ? 'Mute' : 'Enable'})`,
+        icon: soundEnabled ? <Volume2 className="h-4 w-4 text-cyan-600 dark:text-[#22D3EE]" /> : <VolumeX className="h-4 w-4" />,
+        action: () => {
+          toggleSound();
+          onClose();
+        },
+      },
+      {
         id: 'act-theme',
         group: 'Actions',
         label: `Toggle Theme (${theme === 'dark' ? 'Light' : 'Dark'} Mode)`,
@@ -222,7 +236,7 @@ export default function CommandPalette({
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [theme, copied]
+    [theme, copied, soundEnabled]
   );
 
   const filtered = useMemo(() => {
@@ -332,7 +346,10 @@ export default function CommandPalette({
                           key={item.id}
                           type="button"
                           onMouseEnter={() => setActiveIndex(currentIdx)}
-                          onClick={item.action}
+                          onClick={() => {
+                            playTick();
+                            item.action();
+                          }}
                           className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                             isSelected
                               ? 'bg-cyan-500/12 text-cyan-800 dark:bg-[#22D3EE]/15 dark:text-[#F8FAFC]'

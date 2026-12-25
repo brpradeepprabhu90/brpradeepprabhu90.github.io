@@ -46,9 +46,12 @@ export default function ResearchIndex() {
         transition={{ duration: 0.4 }}
         className="max-w-3xl"
       >
-        <p className="eyebrow">AI RESEARCH &amp; PUBLICATIONS</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
-          Research <span className="text-gradient-brand">Library</span>
+        <p className="eyebrow">ARCHIVE / AI RESEARCH &amp; PUBLICATIONS</p>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.03em] text-slate-900 dark:text-[#F8FAFC] sm:text-5xl">
+          Research{' '}
+          <span className="font-editorial-italic text-gradient-brand text-[1.1em]">
+            Library
+          </span>
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
           Preprints, conceptual frameworks, and applied machine learning studies exploring human-centered speech synthesis, pediatric assistive communication, precision health AI, and scalable ML systems.

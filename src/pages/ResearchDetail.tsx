@@ -100,7 +100,7 @@ export default function ResearchDetail() {
           {paper.badgeText}
         </span>
 
-        <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-[#F8FAFC] sm:text-4xl lg:text-[2.75rem]">
           {paper.title}
         </h1>
 

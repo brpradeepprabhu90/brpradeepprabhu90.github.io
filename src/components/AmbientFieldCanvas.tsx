@@ -5,9 +5,54 @@ import { useTheme } from '../context/ThemeContext';
 import { useReducedMotion, useWebGLAvailable } from '../hooks/usePerformance';
 import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
-const PARTICLE_COUNT = 240;
+const PARTICLE_COUNT = 260;
 
-const vertexShader = /* glsl */ `
+/* -------------------------------------------------------------------------- */
+/* Subtle Liquid Aurora Background Shader                                     */
+/* -------------------------------------------------------------------------- */
+
+const auroraVertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const auroraFragment = /* glsl */ `
+  uniform float uTime;
+  uniform vec2 uPointer;
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
+  uniform vec3 uColorC;
+  uniform float uIntensity;
+  varying vec2 vUv;
+
+  void main() {
+    vec2 uv = vUv;
+    vec2 p = uv - 0.5;
+    p.x += uPointer.x * 0.08;
+    p.y += uPointer.y * 0.06;
+
+    float wave1 = sin(p.x * 3.8 + uTime * 0.22 + sin(p.y * 2.7 - uTime * 0.16) * 1.4);
+    float wave2 = cos(p.y * 4.2 - uTime * 0.19 + cos(p.x * 3.1 + uTime * 0.14) * 1.3);
+
+    float bandA = exp(-abs(p.y - 0.18 * wave1) * 3.6) * (0.4 + 0.6 * smoothstep(0.0, 1.0, uv.x));
+    float bandB = exp(-abs(p.x - 0.24 * wave2 + 0.18) * 3.2) * 0.65;
+    float radial = 1.0 - smoothstep(0.05, 0.85, length(p - vec2(0.15, 0.1)));
+
+    vec3 col = uColorA * bandA * 0.55 + uColorB * bandB * 0.45 + uColorC * radial * 0.28;
+    float alpha = clamp((bandA * 0.45 + bandB * 0.35 + radial * 0.2) * uIntensity, 0.0, 0.55);
+
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+/* -------------------------------------------------------------------------- */
+/* Depth-Parallax Particle Shader                                             */
+/* -------------------------------------------------------------------------- */
+
+const particleVertex = /* glsl */ `
   uniform float uTime;
   uniform float uScroll;
   uniform float uPixelRatio;
@@ -21,21 +66,20 @@ const vertexShader = /* glsl */ `
     vColor = aColor;
     vec3 pos = position;
 
-    // Gentle vertical drift wrapped softly + subtle scroll parallax
-    pos.y += sin(uTime * 0.25 + aPhase) * 0.35;
-    pos.x += cos(uTime * 0.18 + aPhase * 1.3) * 0.28;
-    pos.y = mod(pos.y + uScroll * 3.8 + 8.0, 16.0) - 8.0;
+    pos.y += sin(uTime * 0.24 + aPhase) * 0.38;
+    pos.x += cos(uTime * 0.17 + aPhase * 1.3) * 0.3;
+    pos.y = mod(pos.y + uScroll * 4.2 + 8.0, 16.0) - 8.0;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
     float depth = clamp(-mvPosition.z, 2.0, 22.0);
-    gl_PointSize = aScale * uPixelRatio * (46.0 / depth);
+    gl_PointSize = aScale * uPixelRatio * (48.0 / depth);
     vAlpha = (1.0 - smoothstep(5.0, 22.0, depth)) * (0.42 + 0.24 * sin(uTime * 1.1 + aPhase));
   }
 `;
 
-const fragmentShader = /* glsl */ `
+const particleFragment = /* glsl */ `
   uniform float uOpacityScale;
   varying vec3 vColor;
   varying float vAlpha;
@@ -51,7 +95,8 @@ const fragmentShader = /* glsl */ `
 
 function AmbientFieldScene({ isDark }: { isDark: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
-  const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const particleMatRef = useRef<THREE.ShaderMaterial>(null);
+  const auroraMatRef = useRef<THREE.ShaderMaterial>(null);
   const scrollRef = useRef(0);
 
   useEffect(() => {
@@ -84,11 +129,11 @@ function AmbientFieldScene({ isDark }: { isDark: boolean }) {
     };
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
-      positions[i * 3] = (rand(i * 3 + 1) - 0.5) * 24;
+      positions[i * 3] = (rand(i * 3 + 1) - 0.5) * 26;
       positions[i * 3 + 1] = (rand(i * 3 + 2) - 0.5) * 16;
       positions[i * 3 + 2] = -rand(i * 3 + 3) * 14 - 2;
 
-      scales[i] = 0.55 + rand(i + 77) * 1.45;
+      scales[i] = 0.5 + rand(i + 77) * 1.4;
       phases[i] = rand(i + 151) * Math.PI * 2;
 
       const pick = i % 5;
@@ -111,12 +156,25 @@ function AmbientFieldScene({ isDark }: { isDark: boolean }) {
     };
   }, [geometry]);
 
-  const uniforms = useMemo(
+  const particleUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uScroll: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-      uOpacityScale: { value: isDark ? 0.65 : 0.35 },
+      uOpacityScale: { value: isDark ? 0.62 : 0.28 },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  const auroraUniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uPointer: { value: new THREE.Vector2(0, 0) },
+      uColorA: { value: new THREE.Color('#22D3EE') },
+      uColorB: { value: new THREE.Color('#10B981') },
+      uColorC: { value: new THREE.Color('#6366F1') },
+      uIntensity: { value: isDark ? 0.26 : 0.12 },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
@@ -124,47 +182,75 @@ function AmbientFieldScene({ isDark }: { isDark: boolean }) {
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
-    if (materialRef.current) {
-      materialRef.current.uniforms.uTime.value += dt;
-      materialRef.current.uniforms.uScroll.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uScroll.value,
+
+    if (auroraMatRef.current) {
+      auroraMatRef.current.uniforms.uTime.value += dt;
+      auroraMatRef.current.uniforms.uPointer.value.lerp(state.pointer, 0.03);
+      auroraMatRef.current.uniforms.uIntensity.value = THREE.MathUtils.lerp(
+        auroraMatRef.current.uniforms.uIntensity.value,
+        isDark ? 0.26 : 0.1,
+        0.05
+      );
+    }
+
+    if (particleMatRef.current) {
+      particleMatRef.current.uniforms.uTime.value += dt;
+      particleMatRef.current.uniforms.uScroll.value = THREE.MathUtils.lerp(
+        particleMatRef.current.uniforms.uScroll.value,
         scrollRef.current,
         0.05
       );
-      materialRef.current.uniforms.uOpacityScale.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uOpacityScale.value,
-        isDark ? 0.68 : 0.32,
+      particleMatRef.current.uniforms.uOpacityScale.value = THREE.MathUtils.lerp(
+        particleMatRef.current.uniforms.uOpacityScale.value,
+        isDark ? 0.62 : 0.26,
         0.06
       );
     }
+
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        state.pointer.x * 0.06,
+        state.pointer.x * 0.05,
         0.03
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        -state.pointer.y * 0.04,
+        -state.pointer.y * 0.035,
         0.03
       );
     }
   });
 
   return (
-    <group ref={groupRef}>
-      <points geometry={geometry}>
+    <>
+      {/* Silky full-backdrop liquid aurora shader plane */}
+      <mesh position={[0, 0, -10]}>
+        <planeGeometry args={[38, 22, 1, 1]} />
         <shaderMaterial
-          ref={materialRef}
-          vertexShader={vertexShader}
-          fragmentShader={fragmentShader}
-          uniforms={uniforms}
+          ref={auroraMatRef}
+          vertexShader={auroraVertex}
+          fragmentShader={auroraFragment}
+          uniforms={auroraUniforms}
           transparent
           depthWrite={false}
           blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         />
-      </points>
-    </group>
+      </mesh>
+
+      <group ref={groupRef}>
+        <points geometry={geometry}>
+          <shaderMaterial
+            ref={particleMatRef}
+            vertexShader={particleVertex}
+            fragmentShader={particleFragment}
+            uniforms={particleUniforms}
+            transparent
+            depthWrite={false}
+            blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
+          />
+        </points>
+      </group>
+    </>
   );
 }
 
@@ -190,11 +276,6 @@ export default function AmbientFieldCanvas() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Subtle atmospheric CSS nebula orbs */}
-      <div className="absolute -left-40 top-10 h-[480px] w-[480px] rounded-full bg-cyan-400/10 blur-[130px] dark:bg-[#22D3EE]/[0.06]" />
-      <div className="absolute -right-40 top-[42%] h-[420px] w-[420px] rounded-full bg-emerald-400/10 blur-[130px] dark:bg-[#10B981]/[0.055]" />
-      <div className="absolute bottom-0 left-[30%] h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-[130px] dark:bg-indigo-500/[0.045]" />
-
       <WebGLErrorBoundary fallback={null}>
         <Canvas
           dpr={[1, 1.5]}

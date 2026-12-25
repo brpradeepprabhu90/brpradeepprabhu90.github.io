@@ -6,49 +6,66 @@
   html {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
-    @apply bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0F19] dark:text-[#F8FAFC] transition-colors duration-200;
+    @apply bg-[#F6F7F9] text-[#0A0E17] dark:bg-[#050811] dark:text-[#F8FAFC] transition-colors duration-300;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 }
 
 @layer utilities {
   .surface-card {
-    @apply bg-white/90 dark:bg-[#111827]/85 backdrop-blur-sm border border-slate-200/90 dark:border-[#1F2937] rounded-2xl transition-all duration-300;
+    @apply bg-white/90 dark:bg-[#0C1220]/80 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-2xl transition-all duration-300;
   }
 
   .surface-card-hover {
-    @apply hover:border-cyan-500/45 dark:hover:border-[#22D3EE]/40 hover:shadow-lg hover:shadow-cyan-500/5 dark:hover:shadow-[0_0_28px_-6px_rgba(34,211,238,0.2)];
+    @apply hover:border-cyan-600/35 dark:hover:border-[#22D3EE]/35 hover:shadow-xl hover:shadow-cyan-500/[0.06] dark:hover:shadow-[0_0_40px_-10px_rgba(34,211,238,0.2)];
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-cyan-700 dark:text-[#22D3EE] font-semibold;
+    @apply font-mono text-[11px] uppercase tracking-[0.24em] text-cyan-700 dark:text-[#22D3EE] font-semibold;
   }
 
   .text-gradient-brand {
-    background-image: linear-gradient(120deg, #0891b2 0%, #059669 50%, #4f46e5 100%);
+    background-image: linear-gradient(115deg, #0891b2 0%, #059669 48%, #4f46e5 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .dark .text-gradient-brand {
-    background-image: linear-gradient(120deg, #22d3ee 0%, #10b981 48%, #818cf8 100%);
-    background-size: 200% auto;
-    animation: gradientShift 7s ease-in-out infinite alternate;
+    background-image: linear-gradient(115deg, #67e8f9 0%, #22d3ee 28%, #10b981 62%, #818cf8 100%);
+    background-size: 220% auto;
+    animation: gradientShift 8s ease-in-out infinite alternate;
+  }
+
+  .font-editorial-italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .hairline-rule {
+    @apply border-slate-900/[0.08] dark:border-white/[0.08];
   }
 
   .bg-grid-pattern {
-    background-size: 44px 44px;
+    background-size: 64px 64px;
     background-image: linear-gradient(
         to right,
-        rgba(148, 163, 184, 0.08) 1px,
+        rgba(15, 23, 42, 0.045) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        rgba(148, 163, 184, 0.08) 1px,
+        rgba(15, 23, 42, 0.045) 1px,
         transparent 1px
       );
   }
@@ -56,14 +73,28 @@
   .dark .bg-grid-pattern {
     background-image: linear-gradient(
         to right,
-        rgba(34, 211, 238, 0.045) 1px,
+        rgba(255, 255, 255, 0.028) 1px,
         transparent 1px
       ),
       linear-gradient(
         to bottom,
-        rgba(34, 211, 238, 0.045) 1px,
+        rgba(255, 255, 255, 0.028) 1px,
         transparent 1px
       );
+  }
+
+  /* Subtle tactile analog film grain overlay (Awwwards signature craft) */
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  .animate-marquee {
+    animation: marqueeScroll 36s linear infinite;
+  }
+
+  .animate-marquee-reverse {
+    animation: marqueeScrollReverse 42s linear infinite;
   }
 }
 
@@ -76,24 +107,44 @@
   }
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dark .text-gradient-brand {
+  .dark .text-gradient-brand,
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none;
   }
 }
 
-/* Custom subtle scrollbars */
+/* Refined minimal scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-[#0B0F19];
+  @apply bg-slate-100 dark:bg-[#050811];
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
