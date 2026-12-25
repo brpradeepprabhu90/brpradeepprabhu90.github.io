@@ -810,7 +810,7 @@ export default function NeuralGlobeCanvas({
         {/* Ambient radial bloom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 m-auto h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl transition-all duration-700 group-hover:scale-110 dark:bg-[#22D3EE]/18 sm:h-80 sm:w-80"
+          className="pointer-events-none absolute inset-0 m-auto h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl transition-all duration-700 group-hover:scale-110 dark:bg-[#22D3EE]/20 sm:h-80 sm:w-80"
         />
         <div
           aria-hidden="true"

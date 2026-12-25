@@ -352,7 +352,7 @@ export default function CommandPalette({
                           }}
                           className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                             isSelected
-                              ? 'bg-cyan-500/12 text-cyan-800 dark:bg-[#22D3EE]/15 dark:text-[#F8FAFC]'
+                              ? 'bg-cyan-500/15 text-cyan-800 dark:bg-[#22D3EE]/15 dark:text-[#F8FAFC]'
                               : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#0B0F19]/60'
                           }`}
                         >

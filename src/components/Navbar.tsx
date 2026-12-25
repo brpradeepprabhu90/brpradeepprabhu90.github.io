@@ -69,8 +69,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'hairline-rule border-b bg-white/80 backdrop-blur-2xl dark:bg-[#050811]/82'
-          : 'border-b border-transparent bg-transparent backdrop-blur-sm'
+          ? 'hairline-rule border-b bg-[#F6F7F9]/90 backdrop-blur-xl dark:bg-[#050811]/90'
+          : 'border-b border-transparent bg-[#F6F7F9]/0 dark:bg-[#050811]/0'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
 
         {/* Center: Minimal Navigation Pill (Desktop) */}
         <nav
-          className="hairline-rule hidden items-center gap-6 rounded-full border bg-white/65 px-5 py-2 backdrop-blur-xl dark:bg-[#0C1220]/70 lg:flex"
+          className="hairline-rule hidden items-center gap-6 rounded-full border bg-white/70 px-5 py-2 backdrop-blur-xl dark:bg-[#0C1220]/70 lg:flex"
           aria-label="Primary"
         >
           <Link
@@ -146,7 +146,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             aria-pressed={soundEnabled}
             className={`hairline-rule flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
               soundEnabled
-                ? 'border-cyan-500/45 bg-cyan-500/12 text-cyan-700 dark:border-[#22D3EE]/45 dark:text-[#22D3EE]'
+                ? 'border-cyan-500/45 bg-cyan-500/15 text-cyan-700 dark:border-[#22D3EE]/45 dark:text-[#22D3EE]'
                 : 'bg-white/70 text-slate-600 hover:border-cyan-500/40 hover:text-cyan-700 dark:bg-[#0C1220]/75 dark:text-slate-400 dark:hover:border-[#22D3EE]/40 dark:hover:text-[#22D3EE]'
             }`}
           >
@@ -261,7 +261,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="hairline-rule overflow-hidden border-t bg-white/95 backdrop-blur-2xl dark:bg-[#050811]/95 lg:hidden"
+            className="hairline-rule overflow-hidden border-t bg-[#F6F7F9]/95 backdrop-blur-2xl dark:bg-[#050811]/95 lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
               <Link

@@ -130,7 +130,7 @@ export default function TestimonialDeck() {
                 onClick={() => select(idx)}
                 className={`relative overflow-hidden rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition-all ${
                   active
-                    ? 'border border-cyan-600/40 bg-cyan-500/12 text-cyan-800 dark:border-[#22D3EE]/40 dark:bg-[#22D3EE]/12 dark:text-[#22D3EE]'
+                    ? 'border border-cyan-600/40 bg-cyan-500/15 text-cyan-800 dark:border-[#22D3EE]/40 dark:bg-[#22D3EE]/15 dark:text-[#22D3EE]'
                     : 'hairline-rule border text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >

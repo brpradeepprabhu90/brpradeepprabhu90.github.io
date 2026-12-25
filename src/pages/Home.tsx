@@ -388,7 +388,7 @@ export default function Home({ globeMode, onGlobeModeChange }: HomeProps) {
       {/* =================================================================== */}
       {/* 02. INTERACTIVE 3D SKILL CONSTELLATION                              */}
       {/* =================================================================== */}
-      <section className="hairline-rule border-t bg-white/40 py-20 backdrop-blur-[2px] dark:bg-[#070B14]/55 md:py-24">
+      <section className="hairline-rule border-t bg-white/40 py-20 backdrop-blur-[2px] dark:bg-[#070B14]/60 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* 3D Interactive Constellation (Wide) */}
@@ -613,7 +613,7 @@ export default function Home({ globeMode, onGlobeModeChange }: HomeProps) {
       {/* =================================================================== */}
       <section
         id="credentials"
-        className="hairline-rule scroll-mt-20 border-t bg-white/40 py-20 backdrop-blur-[2px] dark:bg-[#070B14]/55 md:py-24"
+        className="hairline-rule scroll-mt-20 border-t bg-white/40 py-20 backdrop-blur-[2px] dark:bg-[#070B14]/60 md:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -817,7 +817,7 @@ export default function Home({ globeMode, onGlobeModeChange }: HomeProps) {
                   >
                     <Mail className="h-4 w-4 text-cyan-700 dark:text-[#22D3EE]" />
                     <span>{portfolioData.profile.email}</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/12 px-2.5 py-0.5 text-[10px] font-bold text-cyan-800 dark:text-[#22D3EE]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[10px] font-bold text-cyan-800 dark:text-[#22D3EE]">
                       {copiedEmail ? (
                         <>
                           <Check className="h-3 w-3 text-emerald-600 dark:text-[#10B981]" />
